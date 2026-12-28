@@ -1,0 +1,15 @@
+services:
+  ai:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: pokepedia-ai
+    ports:
+      - "3002:3002"
+    environment:
+      PORT: 3002
+      # Must match the battle server's AI_SERVICE_SECRET; the default is for local dev only.
+      AI_SERVICE_SECRET: ${AI_SERVICE_SECRET:-dev-ai-secret}
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    restart: unless-stopped
